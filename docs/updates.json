@@ -1,0 +1,13 @@
+{
+  "addons": {
+    "autobrowser@mkalmousli.github.io": {
+      "updates": [
+        {
+          "version": "4.2.0",
+          "update_link": "https://github.com/mkalmousli/AutoBrowser/releases/download/v4.2.0/autobrowser-firefox.xpi",
+          "update_hash": "sha256:74f61832a577e2db18aa4a25bb67f49106a95e1dfb3b863bc7ac3abbf3093d94"
+        }
+      ]
+    }
+  }
+}
