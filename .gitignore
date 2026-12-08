@@ -1,0 +1,7 @@
+dist/
+node_modules/
+*.tar.gz
+*.sig
+.managed
+.abr-update-*
+.claude/

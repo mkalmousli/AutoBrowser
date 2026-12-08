@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AutoBrowser",
+  "description": "Lets local agents you trust operate this browser through an explicit API.",
+  "version": "4.1.0",
+  "author": "Mohamad Almousli",
+  "homepage_url": "https://mkalmousli.github.io/AutoBrowser/",
+  "icons": {
+    "16": "icons/on-16.png",
+    "32": "icons/on-32.png",
+    "48": "icons/on-48.png",
+    "128": "icons/on-128.png"
+  },
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "alarms", "bookmarks", "browsingData", "cookies", "debugger", "downloads", "history",
+    "nativeMessaging", "scripting", "sessions", "storage", "tabGroups", "tabs", "webNavigation"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": {
+    "default_title": "AutoBrowser",
+    "default_icon": {
+      "16": "icons/off-16.png",
+      "32": "icons/off-32.png",
+      "48": "icons/off-48.png",
+      "128": "icons/off-128.png"
+    },
+    "default_popup": "popup/index.html"
+  },
+  "options_page": "options/index.html",
+  "commands": {
+    "toggle-agent-control": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Toggle agent control"
+    }
+  }
+}

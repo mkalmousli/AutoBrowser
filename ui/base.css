@@ -1,0 +1,81 @@
+/* Brand tokens and shared elements for popup, settings and approval windows. */
+:root {
+  --bg: #0d1017;
+  --surface: #161b26;
+  --line: #2a3142;
+  --text: #e9ecf5;
+  --muted: #98a1b6;
+  --brand-1: #9b7bff;
+  --brand-2: #3d7bff;
+  --accent: #6ff2c4;
+  --warn: #ffd166;
+  --gradient: linear-gradient(135deg, var(--brand-1), var(--brand-2));
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.brand img {
+  width: 42px;
+  height: 42px;
+}
+h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+p {
+  margin: 3px 0;
+  color: var(--muted);
+}
+button {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 15px;
+  background: var(--gradient);
+  color: white;
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+button:hover {
+  filter: brightness(1.12);
+}
+button.quiet {
+  background: #232a39;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+code,
+kbd {
+  color: #c3b8ff;
+  font-family: ui-monospace, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+input,
+select,
+textarea {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 8px 10px;
+}

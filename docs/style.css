@@ -1,0 +1,63 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1017; --card: #161b26; --line: #2a3142; --text: #e6e9f2; --dim: #9da6ba;
+  --violet: #9b7bff; --blue: #3d7bff; --mint: #6ff2c4; --amber: #ffd166;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.6 system-ui, "Segoe UI", sans-serif;
+}
+a { color: var(--mint); }
+nav, main, header, footer { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
+nav span a { margin-left: 18px; color: var(--dim); text-decoration: none; }
+.brand {
+  display: flex; gap: 10px; align-items: center; color: var(--text);
+  font-weight: 700; text-decoration: none;
+}
+.brand img { width: 30px; }
+header { text-align: center; padding-top: 72px; }
+h1 { font-size: clamp(40px, 8vw, 72px); line-height: 1.05; margin: 0 0 20px; }
+h1 em {
+  font-style: normal; background: linear-gradient(90deg, var(--violet), var(--blue));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+header p { color: var(--dim); font-size: 19px; max-width: 560px; margin: 0 auto 28px; }
+.button {
+  display: inline-block; padding: 12px 24px; border-radius: 10px; color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--blue));
+  font-weight: 600; text-decoration: none;
+}
+pre {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px; overflow-x: auto; text-align: left;
+  font: 14px/1.7 ui-monospace, Menlo, monospace;
+}
+header pre { margin: 40px auto 0; max-width: 560px; }
+pre b { color: var(--mint); }
+pre i { color: var(--dim); font-style: normal; }
+section { margin-top: 80px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+td:first-child { color: var(--dim); }
+td:nth-child(2) { color: var(--mint); font-weight: 600; }
+.note { color: var(--dim); font-size: 14px; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.grid div, .warn {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 4px 20px;
+}
+.grid p { color: var(--dim); }
+.copy { cursor: pointer; position: relative; padding-right: 80px; }
+.copy::after {
+  content: "copy"; position: absolute; right: 14px; top: 16px; color: var(--violet);
+}
+.copy.done::after { content: "copied"; color: var(--mint); }
+.warn { border-color: var(--amber); }
+footer { color: var(--dim); text-align: center; padding-top: 60px; padding-bottom: 40px; }
+@media (max-width: 600px) {
+  th, td { padding: 8px 4px; font-size: 13px; }
+  nav span a { margin-left: 10px; }
+}

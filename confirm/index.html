@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="../ui/base.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../icons/on-32.png">
+    <title>AutoBrowser: unlock</title>
+  </head>
+  <body>
+    <form>
+      <header class="brand">
+        <img src="../assets/logo.svg" alt="">
+        <strong>AutoBrowser</strong>
+      </header>
+      <h1 id="title"></h1>
+      <pre id="details" class="card"></pre>
+      <label id="secret-row" hidden>
+        <span id="secret-label"></span>
+        <input type="password" id="secret" autocomplete="off">
+      </label>
+      <div class="actions">
+        <button type="button" id="deny" class="quiet">Cancel</button>
+        <button type="submit">Unlock</button>
+      </div>
+    </form>
+    <script type="module" src="confirm.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "autobrowser",
+  "version": "4.1.0",
+  "license": "MIT",
+  "author": "Mohamad Almousli",
+  "private": true,
+  "type": "module",
+  "bin": { "abr": "cli/abr.js" }
+}

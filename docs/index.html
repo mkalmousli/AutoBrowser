@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AutoBrowser: your real browser, no leash</title>
+  <meta name="description" content="Let any local agent drive your real browser. No site
+    blocklist, no approval prompts, no lock-in. Free and open source.">
+  <meta property="og:title" content="AutoBrowser: your real browser, no leash">
+  <meta property="og:image" content="https://mkalmousli.github.io/AutoBrowser/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav><a class="brand" href="#"><img src="logo.svg" alt="">AutoBrowser</a>
+    <span><a href="#compare">Compare</a><a href="#install">Install</a>
+    <a href="https://github.com/mkalmousli/AutoBrowser">GitHub</a></span></nav>
+  <header>
+    <h1>Your real browser.<br><em>No leash.</em></h1>
+    <p>Let any local agent drive the browser you are already logged into.
+      No site blocklist. No approval prompts. No lock-in.</p>
+    <a class="button" href="#install">Install in one line</a>
+    <pre><b>$</b> abr open https://example.com --task research
+<b>$</b> abr snap -t 42
+<i>@qx1 heading "Example Domain"
+@qx2 link "Learn more"</i>
+<b>$</b> abr click @qx2 -t 42</pre>
+  </header>
+  <main>
+    <section id="compare">
+      <h2>Past the limits of Claude in Chrome</h2>
+      <table>
+        <tr><th></th><th>AutoBrowser</th><th>Claude in Chrome</th></tr>
+        <tr><td>Blocked sites</td><td>None built in</td><td><a
+          href="https://support.claude.com/en/articles/12902405-claude-in-chrome-troubleshooting"
+          >Some categories blocked</a></td></tr>
+        <tr><td>Approval prompts</td><td>None</td><td><a
+          href="https://support.claude.com/en/articles/12902428-using-claude-in-chrome-safely"
+          >For some sites and actions</a></td></tr>
+        <tr><td>Agents</td><td>Anything that runs a command</td><td>Claude</td></tr>
+        <tr><td>Account</td><td>None; free, MIT</td><td><a
+          href="https://code.claude.com/docs/en/chrome">Paid Anthropic plan</a></td></tr>
+        <tr><td>Browsers</td><td>Brave, Chrome, Chromium, Firefox</td>
+          <td>Chromium-based</td></tr>
+      </table>
+      <p class="note">As of December 2026. These limits are removed from the tool: your agent
+        still follows its own rules, websites may still detect automation, and Firefox has
+        fewer features. Independent project, not affiliated with Anthropic.</p>
+    </section>
+    <section class="grid">
+      <div><h3>Token-thrifty</h3>
+        <p>Short commands, terse output, <code>@ref</code> handles.</p></div>
+      <div><h3>Out of your way</h3><p>Background tabs, one collapsed group per task.</p></div>
+      <div><h3>Always visible</h3><p>Frame, cursor and badge show where an agent works.</p></div>
+      <div><h3>Many profiles</h3><p>Launch and target several browsers at once.</p></div>
+      <div><h3>Safe logins</h3><p>Bitwarden fill that never returns the password.</p></div>
+      <div><h3>Self-updating</h3><p>Signed releases, verified before they are installed.</p></div>
+    </section>
+    <section id="install">
+      <h2>Install</h2>
+      <p>Needs Node 18.11+ and OpenSSH.</p>
+      <h3>Linux and macOS</h3>
+      <pre class="copy">curl -fsSL https://mkalmousli.github.io/AutoBrowser/install.sh | sh</pre>
+      <h3>Windows (PowerShell)</h3>
+      <pre class="copy">irm https://mkalmousli.github.io/AutoBrowser/install.ps1 | iex</pre>
+      <ol>
+        <li>Open your browser's extensions page and turn on <b>Developer mode</b>.</li>
+        <li><b>Load unpacked</b> the folder the installer printed.</li>
+        <li>Click <b>Enable</b> in the popup, then run <code>abr tabs</code>.</li>
+      </ol>
+      <p class="note">Read the <a href="install.sh">script</a> first if you like.</p>
+    </section>
+    <section class="warn">
+      <h2>Know what you are turning on</h2>
+      <p>While enabled, any program running as you can control your browser, including
+        logged-in sites, without asking. A malicious page may try to steer your agent. It is
+        off by default, turns itself off, keeps a local log and offers an origin allowlist.
+        <a href="https://github.com/mkalmousli/AutoBrowser/blob/main/SECURITY.md">Security</a></p>
+    </section>
+  </main>
+  <footer>Made and signed by <a href="https://github.com/mkalmousli">Mohamad Almousli</a> ·
+    MIT · No tracking on this page</footer>
+  <script src="copy.js"></script>
+</body>
+</html>

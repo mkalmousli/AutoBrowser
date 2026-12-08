@@ -1,0 +1,74 @@
+body {
+  width: 340px;
+}
+main {
+  padding: 18px;
+}
+.state {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+}
+.state.on {
+  border-color: #2f6f63;
+  box-shadow: 0 0 24px #6ff2c418;
+}
+.state div {
+  display: grid;
+  flex: 1;
+}
+.state small {
+  color: var(--muted);
+  font-size: 11px;
+}
+#dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #697182;
+}
+#dot.on {
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+#dot.waiting {
+  background: var(--warn);
+}
+#toggle {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  padding: 0;
+  border-radius: 13px;
+  background: #343c4f;
+}
+#toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.18s;
+}
+#toggle[aria-checked="true"] {
+  background: var(--gradient);
+}
+#toggle[aria-checked="true"]::after {
+  transform: translateX(20px);
+}
+.hint {
+  margin: 12px 0;
+  font-size: 12px;
+  text-align: center;
+}
+footer {
+  display: flex;
+  gap: 8px;
+}
+#options {
+  flex: 1;
+}

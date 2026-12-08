@@ -1,0 +1,21 @@
+form {
+  padding: 20px;
+}
+pre {
+  max-height: 160px;
+  overflow: auto;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+label {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}

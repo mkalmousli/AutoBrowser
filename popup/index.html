@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="../ui/base.css">
+    <link rel="stylesheet" href="style.css">
+    <title>AutoBrowser</title>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <img src="../assets/logo.svg" alt="">
+        <div>
+          <h1>AutoBrowser</h1>
+          <p>Agent control <span id="version"></span></p>
+        </div>
+      </header>
+      <section class="card state" id="state">
+        <span id="dot"></span>
+        <div>
+          <strong id="status">Loading…</strong>
+          <small id="detail"></small>
+        </div>
+        <button id="toggle" role="switch" aria-checked="false" aria-label="Agent control"></button>
+      </section>
+      <p class="hint">Toggle anytime with <kbd>Alt+Shift+A</kbd></p>
+      <footer>
+        <button id="options" class="quiet">Settings &amp; activity</button>
+        <button id="copy" class="quiet" title="Copy extension ID">Copy ID</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

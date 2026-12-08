@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="stylesheet" href="../ui/base.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="../icons/on-32.png">
+    <title>AutoBrowser settings</title>
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <img src="../assets/logo.svg" alt="">
+        <div>
+          <h1>AutoBrowser settings</h1>
+          <p>Choose which sites agents can operate on.</p>
+        </div>
+      </header>
+      <section class="card">
+        <h2>Origin policy</h2>
+        <p>
+          One per line: <code>https://example.com</code> or <code>*.example.com</code>.
+          Leave empty to allow every site.
+        </p>
+        <textarea id="origins" rows="6" placeholder="https://example.com"></textarea>
+        <button id="save">Save policy</button>
+        <span class="saved"></span>
+      </section>
+      <section class="card">
+        <h2>Safety and profile</h2>
+        <label><input type="checkbox" id="autofill"> Allow Bitwarden autofill
+          (no approval per login)</label>
+        <label><input type="checkbox" id="humanize"> Human-like pace for mouse,
+          typing and page loads</label>
+        <label>Turn control off after <input type="number" id="minutes" min="0"> minutes
+          (0 = never)</label>
+        <label>Profile name <input type="text" id="profile" maxlength="32"></label>
+        <button id="save-preferences">Save</button>
+        <span class="saved"></span>
+      </section>
+      <section class="card">
+        <h2>Recent activity</h2>
+        <p>Last 100 agent operations, recorded locally.</p>
+        <div id="audit"></div>
+      </section>
+      <section class="card">
+        <h2>Security and limits</h2>
+        <ul>
+          <li>While enabled, any program running as your user can control this browser.</li>
+          <li>Only you can change this policy; agents can read it but not edit it.</li>
+          <li>Page scripts, cookies, history and downloads can expose sensitive data.</li>
+          <li>The browser still blocks internal pages, settings and other extensions.</li>
+        </ul>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
