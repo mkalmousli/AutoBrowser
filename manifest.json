@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AutoBrowser",
   "description": "Lets local agents you trust operate this browser through an explicit API.",
-  "version": "4.1.0",
+  "version": "4.2.0",
   "author": "Mohamad Almousli",
   "homepage_url": "https://mkalmousli.github.io/AutoBrowser/",
   "icons": {

@@ -1,12 +1,13 @@
 // Firefox: builds the add-on from the same sources and registers the native host.
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir, platform } from "node:os";
 import { join } from "node:path";
 import { HOME, HOST_NAME, ROOT } from "../native/paths.js";
 import { removeManifest, writeManifest } from "./host-files.js";
 
-const ID = "autobrowser@local";
+export const ID = "autobrowser@mkalmousli.github.io";
+const SITE = "https://mkalmousli.github.io/AutoBrowser";
 const OUT = join(ROOT, "dist", "firefox");
 const XPI = join(ROOT, "dist", "autobrowser.xpi");
 const PARTS = ["src", "ui", "popup", "options", "confirm", "icons", "assets"];
@@ -24,6 +25,7 @@ function manifest() {
   const gecko = {
     id: ID,
     strict_min_version: "140.0",
+    update_url: `${SITE}/updates.json`,
     data_collection_permissions: { required: ["none"] },
   };
   return {
@@ -56,7 +58,18 @@ export function installFirefox() {
     const file = join(HOSTS, `${HOST_NAME}.json`);
     execFileSync("reg", ["add", KEY, "/ve", "/t", "REG_SZ", "/d", file, "/f"]);
   }
-  const xpi = buildFirefox();
+  // Installer copies use the add-on Mozilla signed, which Firefox keeps up to date.
+  if (existsSync(join(ROOT, ".managed"))) {
+    return [
+      "host: firefox",
+      `open in Firefox and allow the install: ${SITE}/autobrowser.xpi`,
+      "then click Enable in the AutoBrowser popup",
+    ].join("\n");
+  }
+  return fromSource(buildFirefox());
+}
+
+function fromSource(xpi) {
   const keep = xpi
     ? [
         "keep it installed (ESR, Developer Edition, Nightly):",

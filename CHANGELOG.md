@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.2
+
+- Firefox add-on signed by Mozilla, with its own automatic updates.
+- Firefox add-on ID is now `autobrowser@mkalmousli.github.io`; run `abr install` again.
+
 ## 4.1
 
 - First public release: one-line installer, signed releases, automatic updates.

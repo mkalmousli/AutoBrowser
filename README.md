@@ -47,7 +47,8 @@ click **Enable** in the popup. Try `abr tabs`. Tell your agent to read `AGENTS.m
 
 - **Updates** are automatic and signature-checked: daily while control is on, then the
   extension reloads when idle. `abr update` updates now; `abr update off` stops it.
-- **Firefox**: add `-s -- --browser firefox` after `sh`; reinstall the add-on after updates.
+- **Firefox**: add `-s -- --browser firefox` after `sh`, then open the
+  [signed add-on](https://mkalmousli.github.io/AutoBrowser/autobrowser.xpi); it updates itself.
 - **Debugging bar**: `abr banner hide` removes it, for **every** extension. Restart the browser.
 - **From source**: clone, then `node cli/abr.js install` (hides the bar; `--keep-banner`
   keeps it) and load the folder. Update with `git pull`.
